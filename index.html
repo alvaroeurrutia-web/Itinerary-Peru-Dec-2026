@@ -240,9 +240,69 @@
   .ov-table .type-tag { margin-bottom: 0; white-space: nowrap; }
   .ov-all { font-weight: 600; color: var(--activity); }
 
+  /* Nuestra Familia — árbol genealógico consolidado */
+  #panel-familia .overview-intro { margin-bottom: 14px; }
+  .fam-sub { font-size: 13px; color: var(--mid); }
+  .fam-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .fam-bar button { min-width: 44px; height: 36px; padding: 0 12px; border: 1px solid #D9CBB8; border-radius: 8px;
+    background: #fff; color: var(--dark); font: 500 13px 'Inter', sans-serif; cursor: pointer; }
+  .fam-bar button:hover { border-color: var(--gold); }
+  .fam-bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .fam-hint { font-size: 12px; color: var(--mid); }
+  .fam-wrap { padding: 8px 16px 24px; border-radius: 10px; border: 1px solid var(--light); overflow-x: auto; cursor: grab;
+    background: #FDFBF7; }
+  .fam-wrap.drag { cursor: grabbing; user-select: none; }
+  .ftree { width: max-content; margin: 0 auto; padding-top: 14px; }
+  .ftree ul { display: flex; justify-content: center; list-style: none; margin: 0; padding: 22px 0 0; position: relative; }
+  .ftree > ul { padding-top: 0; }
+  .ftree li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 5px 0; }
+  .ftree li::before, .ftree li::after { content: ''; position: absolute; top: 0; right: 50%; width: 50%; height: 22px; border-top: 1.5px solid #B9A68E; }
+  .ftree li::after { right: auto; left: 50%; border-left: 1.5px solid #B9A68E; }
+  .ftree li:first-child::before, .ftree li:last-child::after { border: 0; }
+  .ftree li:last-child::before { border-right: 1.5px solid #B9A68E; border-radius: 0 7px 0 0; }
+  .ftree li:first-child::after { border-radius: 7px 0 0 0; }
+  .ftree li:only-child { padding-top: 0; }
+  .ftree li:only-child::before, .ftree li:only-child::after { display: none; }
+  .ftree ul ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 22px; border-left: 1.5px solid #B9A68E; }
+  .ftree > ul > li { padding-top: 0; }
+  .ftree > ul > li::before, .ftree > ul > li::after { display: none; }
+  .fcard { width: 160px; background: #fff; border: 1px solid #DCCFBD; border-radius: 10px; padding: 8px 10px;
+    font-size: 11px; line-height: 1.4; color: var(--mid); text-align: left; box-shadow: 0 1px 2px rgba(60,40,20,0.06); }
+  .fcard .fn { display: block; font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--dark); margin-bottom: 3px; }
+  .fcard.desc .fn { color: var(--rust); }
+  .fcard .fs { display: block; font-weight: 600; color: var(--dark); margin-top: 1px; }
+  .fam-hint-v { display: none; }
+
+  /* Árbol hacia abajo en todas las pantallas, con sangría por generación (sin desliz lateral) */
+    .fam-bar button, .fam-hint { display: none; }
+  .fam-hint-v { display: inline; font-size: 12px; color: var(--mid); }
+  .fam-bar { display: none; }
+  .fam-wrap { overflow: visible; cursor: auto; padding: 12px 10px 16px; }
+  .ftree { width: auto; max-width: 760px; margin: 0 auto; padding: 0; zoom: 1 !important; }
+  .ftree ul { display: block; padding: 0 !important; margin: 0 0 0 12px; }
+  .ftree > ul { margin-left: 0; }
+  .ftree ul ul::before { display: none !important; }
+  .ftree li { display: block; padding: 8px 0 0 14px !important; }
+  .ftree > ul > li { padding: 0 !important; }
+  .ftree li::before { display: block !important; content: ''; position: absolute; left: 0; right: auto; top: 26px; width: 12px; height: 0;
+    border: 0 !important; border-top: 1.5px solid #B9A68E !important; border-radius: 0 !important; }
+  .ftree li::after { display: block !important; content: ''; position: absolute; left: 0; top: 0; width: 0; height: 100%;
+    border: 0 !important; border-left: 1.5px solid #B9A68E !important; border-radius: 0 !important; }
+  .ftree li:last-child::after { height: 27px; }
+  .ftree > ul > li::before, .ftree > ul > li::after { display: none !important; }
+  .fcard { width: auto; padding: 8px 10px; font-size: 12px; }
+  .fcard .fn { font-size: 13.5px; }
+
   @media (max-width: 600px) {
     .hero { padding: 32px 18px 28px; }
     .content { padding: 20px 14px 60px; }
+  }
+
+  /* Pestañas: que quepan sin deslizar en celular */
+  @media (max-width: 600px) {
+    .tabs-outer .scroll-btn { display: none; }
+    #tabs-wrapper { overflow-x: visible; }
+    .tab { flex: 1 1 auto; text-align: center; padding: 9px 6px; font-size: 10.5px; letter-spacing: 0.02em; white-space: normal; line-height: 1.25; }
   }
 
   /* ── Overview tab: phone portrait layout ── */
@@ -297,6 +357,7 @@
   <div id="tabs-wrapper">
     <div class="tab active" onclick="showPanel('overview',this)">Resumen</div>
     <div class="tab" onclick="showPanel('reunion',this)">REUNION FAMILIAR</div>
+    <div class="tab" onclick="showPanel('familia',this)">ARBOL URRUTIA</div>
   </div>
   <button class="scroll-btn hidden" id="scroll-right" onclick="scrollTabs(1)">&#8250;</button>
 </div>
@@ -347,7 +408,7 @@
     </div>
   </div>
 
-  <h2 class="ov-h2">Día a día · 14 – 29 dic</h2>
+  <h2 class="ov-h2">Día a día · 1 – 29 dic</h2>
   <div class="ov-table-wrap"><table class="ov-table">
     <thead><tr><th>Fecha</th><th></th><th>Tipo</th><th>Actividad</th><th>Quién</th></tr></thead>
     <tbody id="overview-body"></tbody>
@@ -366,6 +427,20 @@
     </thead>
     <tbody id="reunion-body"></tbody>
   </table>
+</div>
+
+<!-- NUESTRA FAMILIA (Arbol_Genealogico_Familia_Urrutia.pptx, Grupos A y B consolidados) -->
+<div class="panel" id="panel-familia">
+  <div class="overview-intro">
+    <h2>La Familia Urrutia</h2>
+    <p class="fam-sub">Árbol genealógico · Cada nivel hacia la derecha es una nueva generación</p>
+  </div>
+  <div class="fam-bar">
+    <button type="button" id="fam-out" aria-label="Alejar">−</button>
+    <button type="button" id="fam-in" aria-label="Acercar">+</button>
+    <button type="button" id="fam-fit">Ver todo</button>
+    <span class="fam-hint">Desliza o arrastra para recorrer el árbol</span>  </div>
+  <div class="fam-wrap" id="fam-wrap"><div class="ftree" id="ftree"></div></div>
 </div>
 
 </div><!-- /content -->
@@ -454,7 +529,7 @@ function renderReunion() {
 renderReunion();
 
 // ── ITINERARY (from Book1.xlsx, sheet "Itinerary") ──
-const ITINERARY = [{"date": "2026-12-14", "dow": "Mon", "slot": "AM", "type": "Flight", "subject": "Salida de EE. UU.", "people": ["Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-14", "dow": "Mon", "slot": "PM", "type": "Flight", "subject": "Llegada a Lima", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ Nido/ Casa de Duili", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Lunch", "subject": "Regatas y quedarse más tiempo para jugar en el parque y relajarse", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Other", "subject": "Bienvenida a Nana", "people": ["Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Dinner", "subject": "Por definir", "people": ["Alvaro", "Deyna"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Dinner", "subject": "Zona de Dasso", "people": ["Ellen", "Gabrielito"]}, {"date": "2026-12-16", "dow": "Wed", "slot": "AM", "type": "Walking tour", "subject": "Centro de Lima/ Almuerzo en Casa Tambo", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Ana María"]}, {"date": "2026-12-16", "dow": "Wed", "slot": "PM", "type": "Show", "subject": "DanSa", "people": ["Alvaro", "Deyna", "Lucho", "Mari", "Rosi", "Gustavo", "Duili", "Guti"]}, {"date": "2026-12-16", "dow": "Wed", "slot": "PM", "type": "Dinner", "subject": "En San Isidro", "people": ["Gabriel", "Ellen"]}, {"date": "2026-12-17", "dow": "Thu", "slot": "AM", "type": "Walking tour", "subject": "San Isidro, almuerzo en Barra Chalaca, zona de Manuel Fuentes", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-17", "dow": "Thu", "slot": "PM", "type": "Dinner", "subject": "Opciones: Troppo/ Pasta y bar en San Isidro", "people": ["Gabriel", "Ellen"]}, {"date": "2026-12-17", "dow": "Thu", "slot": "PM", "type": "Flight", "subject": "Llegada a Lima", "people": ["Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-18", "dow": "Fri", "slot": "AM", "type": "Family Time", "subject": "Club Villa", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-18", "dow": "Fri", "slot": "PM", "type": "Dinner", "subject": "Reunión de los Urrutia en Castellano's", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee", "Lucho", "Mari", "Blanca", "Ana María", "Rosi", "Gustavo", "Duili", "Guti", "Ximena", "Michel", "Sandra", "Augusto", "Alejandro", "Lorena", "Jay"]}, {"date": "2026-12-19", "dow": "Sat", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ De Dasso a Orrantia, almuerzo marino (ej.: La Mar)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-19", "dow": "Sat", "slot": "PM", "type": "Show", "subject": "DanSa", "people": ["Gabriel", "Ellen", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-20", "dow": "Sun", "slot": "AM", "type": "Walking tour", "subject": "Malecón: de San Isidro a Barranco", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-20", "dow": "Sun", "slot": "PM", "type": "Walking tour", "subject": "Barranco", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-20", "dow": "Sun", "slot": "PM", "type": "Tour", "subject": "Mirabus al Parque del Agua y al Centro de Lima", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee", "Lorena", "Jay"]}, {"date": "2026-12-21", "dow": "Mon", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ Olivar/ Misa", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-21", "dow": "Mon", "slot": "PM", "type": "Lunch", "subject": "Regatas", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-21", "dow": "Mon", "slot": "PM", "type": "Dinner", "subject": "Rosa Náutica", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ Miraflores", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "PM", "type": "Lunch", "subject": "Larcomar (opción: La Bonbonniere)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "PM", "type": "Dinner", "subject": "Osaka", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "PM", "type": "Bar", "subject": "Kero", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Claire", "Tom", "Renee"]}, {"date": "2026-12-23", "dow": "Wed", "slot": "AM", "type": "Walking tour", "subject": "Miraflores/ Mercado Indio", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-23", "dow": "Wed", "slot": "PM", "type": "Lunch", "subject": "Panchita", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-23", "dow": "Wed", "slot": "PM", "type": "Dinner", "subject": "Astrid & Gastón", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-24", "dow": "Thu", "slot": "AM", "type": "Lunch", "subject": "Museo Larco", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-24", "dow": "Thu", "slot": "PM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Tom", "Renee"]}, {"date": "2026-12-24", "dow": "Thu", "slot": "PM", "type": "Meal", "subject": "Nochebuena", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-25", "dow": "Fri", "slot": "AM", "type": "Drive", "subject": "De Lima a Paracas", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-25", "dow": "Fri", "slot": "PM", "type": "Oasis", "subject": "Huacachina: tubulares y sandboard", "people": ["David", "Gabriel", "Ellen", "Gabrielito", "Daniel", "Claire"]}, {"date": "2026-12-25", "dow": "Fri", "slot": "PM", "type": "Dinner", "subject": "Hotel Paracas", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-26", "dow": "Sat", "slot": "AM", "type": "Boat", "subject": "Islas Ballestas (fauna marina silvestre)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-26", "dow": "Sat", "slot": "PM", "type": "Drive", "subject": "Paracas - Lima con parada en Cocos (tíos Lucho y Mary)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-26", "dow": "Sat", "slot": "PM", "type": "Bar", "subject": "Vida nocturna en Lima (opcional). Ej.: Dossis", "people": ["Gabriel", "Ellen", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "AM", "type": "Family", "subject": "Dasso/ Almuerzo familiar, terminar sin falta a las 4:30 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "PM", "type": "Mass", "subject": "Misa en Santa María Reina a las 5:30 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "PM", "type": "Museum", "subject": "Tour de La Huaca de 6:45 a 7:45 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "PM", "type": "Dinner", "subject": "Restaurante La Huaca: de 7:45 a 9 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-28", "dow": "Mon", "slot": "AM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Daniel", "Claire"]}, {"date": "2026-12-28", "dow": "Mon", "slot": "PM", "type": "Dinner", "subject": "Por definir", "people": ["Gabriel", "Ellen"]}, {"date": "2026-12-29", "dow": "Tue", "slot": "AM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-29", "dow": "Tue", "slot": "PM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Alvaro"]}];
+const ITINERARY = [{"date": "2026-12-07", "dow": "Mon", "slot": "PM", "type": "", "subject": "Petite Comite en Marina de Barranco", "people": ["Alvaro"]}, {"date": "2026-12-10", "dow": "Thu", "slot": "PM", "type": "", "subject": "Reunión de Viajeros Prom XXXV - 1875 Regatas a las 8 pm", "people": ["Alvaro"]}, {"date": "2026-12-12", "dow": "Sat", "slot": "PM", "type": "", "subject": "Reunión Prom XXXV - Real Club a las 12 pm", "people": ["Alvaro"]}, {"date": "2026-12-13", "dow": "Sun", "slot": "PM", "type": "", "subject": "Final Liga 1 Fútbol (partido de ida)", "people": ["Alvaro"]}, {"date": "2026-12-14", "dow": "Mon", "slot": "AM", "type": "Flight", "subject": "Salida de EE. UU.", "people": ["Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-14", "dow": "Mon", "slot": "PM", "type": "Flight", "subject": "Llegada a Lima", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "AM", "type": "Educativo", "subject": "Nido tía Carmela (8am a 2pm). Los Cedros 625, San Isidro. Daniela Delgado (amiga de Mitch Saux)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Lunch", "subject": "Regatas y quedarse más tiempo para jugar en el parque y relajarse", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Other", "subject": "Bienvenida a Nana", "people": ["Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Dinner", "subject": "Por definir", "people": ["Alvaro", "Deyna"]}, {"date": "2026-12-15", "dow": "Tue", "slot": "PM", "type": "Dinner", "subject": "Zona de Dasso", "people": ["Ellen", "Gabrielito"]}, {"date": "2026-12-16", "dow": "Wed", "slot": "AM", "type": "Walking tour", "subject": "Centro de Lima/ Almuerzo en Casa Tambo", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Ana María"]}, {"date": "2026-12-16", "dow": "Wed", "slot": "PM", "type": "Show", "subject": "DanSa", "people": ["Alvaro", "Deyna", "Lucho", "Mari", "Rosi", "Gustavo", "Duili", "Guti"]}, {"date": "2026-12-16", "dow": "Wed", "slot": "PM", "type": "Dinner", "subject": "En San Isidro", "people": ["Gabriel", "Ellen"]}, {"date": "2026-12-17", "dow": "Thu", "slot": "AM", "type": "Walking tour", "subject": "San Isidro, almuerzo en Barra Chalaca, zona de Manuel Fuentes", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-17", "dow": "Thu", "slot": "PM", "type": "Dinner", "subject": "Opciones: Troppo/ Pasta y bar en San Isidro", "people": ["Gabriel", "Ellen"]}, {"date": "2026-12-17", "dow": "Thu", "slot": "PM", "type": "Flight", "subject": "Llegada a Lima", "people": ["Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-18", "dow": "Fri", "slot": "AM", "type": "Family Time", "subject": "Club Villa", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-18", "dow": "Fri", "slot": "PM", "type": "Dinner", "subject": "Reunión de los Urrutia en Castellano's", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee", "Lucho", "Mari", "Blanca", "Ana María", "Rosi", "Gustavo", "Duili", "Guti", "Ximena", "Michel", "Sandra", "Augusto", "Alejandro", "Lorena", "Jay"]}, {"date": "2026-12-19", "dow": "Sat", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ De Dasso a Orrantia, almuerzo marino (ej.: La Mar)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-19", "dow": "Sat", "slot": "PM", "type": "Show", "subject": "DanSa", "people": ["Gabriel", "Ellen", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-20", "dow": "Sun", "slot": "AM", "type": "Walking tour", "subject": "Malecón: de San Isidro a Barranco", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-20", "dow": "Sun", "slot": "PM", "type": "Walking tour", "subject": "Barranco", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-20", "dow": "Sun", "slot": "PM", "type": "Tour", "subject": "Mirabus al Parque del Agua y al Centro de Lima", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee", "Lorena", "Jay"]}, {"date": "2026-12-21", "dow": "Mon", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ Olivar/ Misa", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-21", "dow": "Mon", "slot": "PM", "type": "Lunch", "subject": "Regatas", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-21", "dow": "Mon", "slot": "PM", "type": "Dinner", "subject": "Rosa Náutica a las 5:30 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "AM", "type": "Walking tour", "subject": "San Isidro/ Miraflores", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "PM", "type": "Lunch", "subject": "Larcomar (opción: La Bonbonniere)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "PM", "type": "Dinner", "subject": "Osaka - Reserva para 12 a las 8:15 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-22", "dow": "Tue", "slot": "PM", "type": "Bar", "subject": "Kero", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Claire", "Tom", "Renee"]}, {"date": "2026-12-23", "dow": "Wed", "slot": "AM", "type": "Walking tour", "subject": "Miraflores/ Mercado Indio", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-23", "dow": "Wed", "slot": "PM", "type": "Lunch", "subject": "Panchita", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-23", "dow": "Wed", "slot": "PM", "type": "Dinner", "subject": "Astrid & Gastón - reserva para 12 a las 7 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-24", "dow": "Thu", "slot": "AM", "type": "Lunch", "subject": "Museo Larco", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire", "Tom", "Renee"]}, {"date": "2026-12-24", "dow": "Thu", "slot": "PM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Tom", "Renee"]}, {"date": "2026-12-24", "dow": "Thu", "slot": "PM", "type": "Meal", "subject": "Nochebuena", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-25", "dow": "Fri", "slot": "AM", "type": "Drive", "subject": "De Lima a Paracas", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-25", "dow": "Fri", "slot": "PM", "type": "Lunch", "subject": "Almuerzo en Hacienda San José (Chincha)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-25", "dow": "Fri", "slot": "PM", "type": "Dinner", "subject": "Hotel Paracas", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-26", "dow": "Sat", "slot": "AM", "type": "Boat", "subject": "Islas Ballestas (fauna marina silvestre)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-26", "dow": "Sat", "slot": "PM", "type": "Drive", "subject": "Paracas - Lima con parada en Cocos (tíos Lucho y Mary)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-26", "dow": "Sat", "slot": "PM", "type": "Bar", "subject": "Vida nocturna en Lima (opcional). Ej.: Dossis", "people": ["Gabriel", "Ellen", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "AM", "type": "Family", "subject": "Dasso/ Almuerzo familiar, terminar sin falta a las 4:30 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "PM", "type": "Mass", "subject": "Misa en Santa María Reina a las 5:30 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "PM", "type": "Museum", "subject": "Tour de La Huaca a las 4 pm", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-27", "dow": "Sun", "slot": "PM", "type": "Dinner", "subject": "Restaurante Huaca Pucllana: reserva a las 5:45 pm (cierra a las 8 pm)", "people": ["Alvaro", "Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas", "Daniel", "Claire"]}, {"date": "2026-12-28", "dow": "Mon", "slot": "AM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Daniel", "Claire"]}, {"date": "2026-12-28", "dow": "Mon", "slot": "PM", "type": "Dinner", "subject": "Por definir", "people": ["Gabriel", "Ellen"]}, {"date": "2026-12-29", "dow": "Tue", "slot": "AM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Deyna", "David", "Gabriel", "Ellen", "Gabrielito", "Lucas"]}, {"date": "2026-12-29", "dow": "Tue", "slot": "PM", "type": "Flight", "subject": "Regreso a EE. UU.", "people": ["Alvaro"]}];
 
 function esc(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
@@ -469,6 +544,126 @@ function itinCat(type) {
 
 renderOverview();
 
+// ── NUESTRA FAMILIA (from Arbol_Genealogico_Familia_Urrutia.pptx, Grupo A + Grupo B) ──
+// n: nombre · d: datos · s: cónyuge · k: hijos · x: descendiente (nombre en rojo, como en el original)
+const FAMILIA = {
+  n: 'Giovanni Battista Nicolini Bollentini', d: ['05.03.1858, Sestri Levante Italia, + 28.09.1939 Lima', 'c.c. 20.10.1887 Cercado,'], s: 'Clorinda Clotilde Nicolini Dañino',
+  k: [{
+    n: 'María Egilda Eva Nicolini Nicolini', d: ['08.05.1897, Lima, + 07.03.1955 San Isidro', 'c.c. 28.11.1918, Lima,'], s: 'Luis Ricardo Urrutia Ríos',
+    k: [
+      { n: 'Luis Juan Urrutia Nicolini', d: ['17.04.1920, Lima, + 21.02.1999 Lima', 'c.c. 18.12.1949 Lima,'], s: 'Blanca Rosa Castro Baudazio',
+        k: [
+          { x: 1, n: 'Blanca Rosa Urrutia Castro', d: ['27.11.1956 Lima', 'c.c 22.10.1982 Lima; DIV Lima,'], s: 'Tilo Pfleiderer (Alemán)',
+            k: [
+              { x: 1, n: 'Claudia Pfleiderer Urrutia',
+                k: [
+                  { x: 1, n: 'Ariana Mogollón Pfleiderer' },
+                  { x: 1, n: 'Danica Mogollón Pfleiderer' },
+                ] },
+              { x: 1, n: 'Christian Pfleiderer Urrutia', d: ['c.c.'], s: 'Danae',
+                k: [
+                  { x: 1, n: 'Erik Pfleiderer' },
+                  { x: 1, n: 'Emma Pfleiderer' },
+                ] },
+              { x: 1, n: 'Stephan Pfleiderer Urrutia', d: ['c.c.'], s: 'Alexandra Melgar' },
+            ] },
+          { x: 1, n: 'Ana María Urrutia Castro', d: ['26.06.1958 Lima'] },
+          { x: 1, n: 'Alvaro Eduardo Urrutia Castro', d: ['29.07.1959 Lima', 'c.c 21.12.1986, Puerto Rico,'], s: 'Deyna Zaragoza Cruz',
+            k: [
+              { x: 1, n: 'Gabriel Alvaro Urrutia', d: ['10.06.1992 Tennessee EEUU', 'cc. 28.12.2018 Texas EEUU,'], s: 'Ellen Elisabeth Gaudet',
+                k: [
+                  { x: 1, n: 'Gabriel Joseph Urrutia', d: ['18.01.2023, Texas EEUU'] },
+                  { x: 1, n: 'Lucas Agustín Urrutia', d: ['16.04.2025, Texas EEUU'] },
+                ] },
+              { x: 1, n: 'Daniel Alvaro Urrutia', d: ['15.12.1999, Michigan EEUU'] },
+              { x: 1, n: 'David Alvaro Urrutia', d: ['16.04.2001, New Mexico EEUU'] },
+            ] },
+        ] },
+      { n: 'Egidio Federico Urrutia Nicolini', d: ['16.08.1921, Lima, + 22.12.2001 Lima', 'c.c. 14.10.1966 Lima,'], s: 'Vilma Adela Carranza Torre',
+        k: [
+          { x: 1, n: 'Daniel Fernando Urrutia Carranza', d: ['23.11.1972 Lima', 'c.c 06.11.1999, Lima,'], s: 'Lorena Milagros Del Rosario Armestar',
+            k: [ { x: 1, n: 'Nicholas Jesús Urrutia', d: ['01.02.2008, Florida EEUU'] } ] },
+        ] },
+      { n: 'Duilio Urrutia Nicolini', d: ['08.09.1922, Lima, + 29.06.2020 Lima', 'c.c. 19.07.1952 Lima,'], s: 'Rosa Inés Larrabure del Campo',
+        k: [
+          { x: 1, n: 'Rosa Inés Urrutia Larrabure', d: ['11.01.1957 Lima', 'c.c 25.01.1980 Lima,'], s: 'Gustavo Adolfo Castellano Rodríguez',
+            k: [
+              { x: 1, n: 'Alfonso Castellano Urrutia', d: ['c.c.'], s: 'Andrea Calmet',
+                k: [
+                  { x: 1, n: 'Maya Castellano' },
+                  { x: 1, n: 'Liam Castellano' },
+                ] },
+              { x: 1, n: 'Anahí Castellano Urrutia', d: ['c.c.'], s: 'Floyd',
+                k: [
+                  { x: 1, n: 'Giulia' },
+                  { x: 1, n: 'Ania' },
+                ] },
+              { x: 1, n: 'Gustavo Castellano Urrutia', d: ['c.c.'], s: 'Fiorella',
+                k: [
+                  { x: 1, n: 'Matías' },
+                  { x: 1, n: 'Vasco' },
+                ] },
+            ] },
+          { x: 1, n: 'Duilio Urrutia Larrabure', d: ['01.04.1959', 'c.c.'], s: 'Augusta Correa Pagador',
+            k: [
+              { x: 1, n: 'Duilio Urrutia Correa', d: ['c.c.'], s: 'Angie' },
+              { x: 1, n: 'Daniela Urrutia Correa', d: ['c.c.'], s: 'Antonio',
+                k: [
+                  { x: 1, n: 'Antonio' },
+                  { x: 1, n: 'Camila' },
+                ] },
+              { x: 1, n: 'Micaela' },
+            ] },
+        ] },
+      { n: 'Egilda Clorinda Urrutia Nicolini', d: ['05.02.1924, + 25.07.2008', 'cc. 10.12.1950 Lima,'], s: 'Manuel Máximo Vegas Garrido Lecca',
+        k: [
+          { x: 1, n: 'Aldo Manuel Vegas Urrutia', d: ['27.09.1951 Lima', 'c.c 10.02.1981 Lima,'], s: 'Sofía María del Rosario Pedraz Vignolo',
+            k: [
+              { x: 1, n: 'Carla Sofía Vegas Pedraz', d: ['01.12.1981 Lima'] },
+              { x: 1, n: 'Mónica Vegas Pedraz' },
+              { x: 1, n: 'Gabriela Vegas Pedraz', d: ['16.09.1987 Lima', 'c.c 12.03.2016 Lima,'], s: "Jorge Enrique Pérez D'Brot" },
+            ] },
+          { x: 1, n: 'Hugo Ricardo Vegas Urrutia', d: ['09.08.1953 Lima', 'c.c 15.06.1990, Lima,'], s: 'Mariella Elisa Favarato Fernández',
+            k: [
+              { x: 1, n: 'Andrea Vegas Favarato', d: ['11.04.1991 Lima'] },
+              { x: 1, n: 'Gonzalo Manuel Vegas Favarato', d: ['18.07.1994 Lima'] },
+            ] },
+          { x: 1, n: 'Gino Mario Vegas Urrutia', d: ['24.04.1957 Lima'] },
+        ] },
+    ],
+  }],
+};
+
+function famNode(p) {
+  const card = `<div class="fcard${p.x ? ' desc' : ''}"><span class="fn">${esc(p.n)}</span>${(p.d || []).map(l => `<span style="display:block">${esc(l)}</span>`).join('')}${p.s ? `<span class="fs">${esc(p.s)}</span>` : ''}</div>`;
+  return `<li>${card}${p.k ? `<ul>${p.k.map(famNode).join('')}</ul>` : ''}</li>`;
+}
+{
+  const tree = document.getElementById('ftree');
+  const wrap = document.getElementById('fam-wrap');
+  if (tree && wrap) {
+    tree.innerHTML = `<ul>${famNode(FAMILIA)}</ul>`;
+    let z = 1;
+    const setZ = v => { z = Math.min(1.4, Math.max(0.35, v)); tree.style.zoom = z; };
+    document.getElementById('fam-in').addEventListener('click', () => setZ(z + 0.15));
+    document.getElementById('fam-out').addEventListener('click', () => setZ(z - 0.15));
+    document.getElementById('fam-fit').addEventListener('click', () => {
+      const w = tree.scrollWidth / z;
+      setZ(z === 1 ? (wrap.clientWidth - 32) / w : 1);
+      document.getElementById('fam-fit').textContent = z === 1 ? 'Ver todo' : 'Tamaño normal';
+      wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
+    });
+    let sx = 0, sl = 0, down = false;
+    wrap.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = wrap.scrollLeft; wrap.classList.add('drag'); });
+    window.addEventListener('pointermove', e => { if (down) wrap.scrollLeft = sl - (e.clientX - sx); });
+    window.addEventListener('pointerup', () => { down = false; wrap.classList.remove('drag'); });
+  }
+}
+function centerFamilia() {
+  const wrap = document.getElementById('fam-wrap');
+  if (wrap) wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
+}
+
 // Tab switching
 function showPanel(name, tabEl) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -479,6 +674,8 @@ function showPanel(name, tabEl) {
   if (flyer) flyer.style.display = (name === 'reunion') ? '' : 'none';
   document.body.classList.toggle('itin-mode', name !== 'reunion');
   tabEl.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  document.body.classList.toggle('fam-mode', name === 'familia');
+  if (name === 'familia') centerFamilia();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
