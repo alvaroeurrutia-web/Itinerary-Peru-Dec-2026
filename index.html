@@ -500,7 +500,7 @@ function renderOverview() {
 
 // ── REUNION FAMILIAR (from Book1.xlsx, sheet "Reunion Urrutias") ──
 // Each inner array is a group; rows are [LIDER de GRUPO, nombre, ¿planea asistir?]
-const REUNION = [[["Gino", "Gino", "Si"]], [["Blanca", "Blanca", "Si"]], [["Ana Maria", "Ana Maria", "Si"]], [["Alejandro", "Alejandro", "Si"]], [["Lucienne", "Lucienne", "No"]], [["Dui", "Angie", "Si"], ["", "Dui", "Si"], ["", "Duilito", "Si"], ["", "Pedro Aurelio", "Si"]], [["Claudia", "Ariana", "Si"], ["", "Mateo", "Si"], ["", "Claudia", "Si"], ["", "Danika", "Si"], ["", "Jorge", "Si"]], [["Christian", "Christian", "Si"], ["", "Danae", "Si"], ["", "Emma", "Si"], ["", "Eric", "Si"]], [["Daniela", "Camila", "No"], ["", "Daniela", "No"], ["", "Tonito", "No"], ["", "Tony", "No"]], [["Gutty", "Caio", "No"], ["", "Duli", "Si"], ["", "Gutty", "Si"], ["", "Micaela", "No"]], [["Hugo", "Andrea V", "No"], ["", "Gonzalo", "No"], ["", "Hugo", "Si"], ["", "Mariela", "Si"], ["", "Luciana", "Si"], ["", "Victor", "Si"], ["", "Josefina", "Si"]], [["Lorena DR", "Dany", ""], ["", "Lorena DR", ""], ["", "NicoNico", ""]], [["Lorena U", "Jay", "Si"], ["", "Lorena U", "Si"]], [["Mari", "Lucho", "Si"], ["", "Mari", "Si"]], [["Rosi", "Rosi", "Si"], ["", "Gustavo", "Si"], ["", "Alfonso", "Si"], ["", "Andrea", "Si"], ["", "Maya", "Si"], ["", "Liam", "Si"], ["", "Gus", "No"], ["", "Fiorella", "No"], ["", "Matias", "No"], ["", "Vasco", "No"], ["", "Anahi", "Si"], ["", "Floyd", "Si"], ["", "Ania", "Si"], ["", "Giulia", "Si"], ["", "Paloma", ""], ["", "Manuel", ""]], [["Sandra", "Agustito", "Si"], ["", "Amelia", "Si"], ["", "Augusto", "Si"], ["", "Sandra", "Si"]], [["Stefan", "Alexandra", "Si"], ["", "Stefan", "Si"]], [["Ximena", "Bastian", "Si"], ["", "Michel", "Si"], ["", "Ximena", "Si"]], [["Alvaro", "Aldo", "Si"], ["", "Alvaro", "Si"], ["", "Carla", ""], ["", "Claire", "Si"], ["", "Daniel", "Si"], ["", "David", "Si"], ["", "Deyna", "Si"], ["", "Ellen", "Si"], ["", "Gabriel", "Si"], ["", "Gabriela", "Si"], ["", "Gabrielito", "Si"], ["", "Lucas", "Si"], ["", "Mauricio", ""], ["", "Monica", ""], ["", "Osvaldo", ""], ["", "Renee", "Si"], ["", "Sofia", "Si"], ["", "Tom", "Si"]]];
+const REUNION = [[["Gino", "Gino", "Si"]], [["Blanca", "Blanca", "Si"]], [["Ana Maria", "Ana Maria", "Si"]], [["Alejandro", "Alejandro", "Si"]], [["Lucienne", "Lucienne", "No"]], [["Dui", "Angie", "Si"], ["", "Dui", "Si"], ["", "Duilito", "Si"], ["", "Pedro Aurelio", "Si"]], [["Claudia", "Ariana", "Si"], ["", "Mateo", "Si"], ["", "Claudia", "Si"], ["", "Dánika", "Si"], ["", "Jorge", "Si"]], [["Christian", "Christian", "Si"], ["", "Danae", "Si"], ["", "Emma", "Si"], ["", "Eric", "Si"]], [["Daniela", "Camila", "No"], ["", "Daniela", "No"], ["", "Tonito", "No"], ["", "Tony", "No"]], [["Gutty", "Caio", "No"], ["", "Duli", "Si"], ["", "Gutty", "Si"], ["", "Micaela", "No"]], [["Hugo", "Andrea V", "No"], ["", "Gonzalo", "No"], ["", "Hugo", "Si"], ["", "Mariela", "Si"], ["", "Luciana", "Si"], ["", "Victor", "Si"], ["", "Josefina", "Si"]], [["Lorena DR", "Dany", ""], ["", "Lorena DR", ""], ["", "NicoNico", ""]], [["Lorena U", "Jay", "Si"], ["", "Lorena U", "Si"]], [["Mari", "Lucho", "Si"], ["", "Mari", "Si"]], [["Rosi", "Rosi", "Si"], ["", "Gustavo", "Si"], ["", "Alfonso", "Si"], ["", "Andrea", "Si"], ["", "Maya", "Si"], ["", "Liam", "Si"], ["", "Gus", "No"], ["", "Fiorella", "No"], ["", "Matias", "No"], ["", "Vasco", "No"], ["", "Anahi", "Si"], ["", "Floyd", "Si"], ["", "Ania", "Si"], ["", "Giulia", "Si"], ["", "Paloma", ""], ["", "Manuel", ""]], [["Sandra", "Agustito", "Si"], ["", "Amelia", "Si"], ["", "Augusto", "Si"], ["", "Sandra", "Si"]], [["Stefan", "Alexandra", "Si"], ["", "Stefan", "Si"]], [["Ximena", "Bastian", "Si"], ["", "Michel", "Si"], ["", "Ximena", "Si"]], [["Alvaro", "Aldo", "Si"], ["", "Alvaro", "Si"], ["", "Carla", ""], ["", "Claire", "Si"], ["", "Daniel", "Si"], ["", "David", "Si"], ["", "Deyna", "Si"], ["", "Ellen", "Si"], ["", "Gabriel", "Si"], ["", "Gabriela", "Si"], ["", "Gabrielito", "Si"], ["", "Lucas", "Si"], ["", "Mauricio", ""], ["", "Monica", ""], ["", "Osvaldo", ""], ["", "Renee", "Si"], ["", "Sofia", "Si"], ["", "Tom", "Si"]]];
 
 function renderReunion() {
   const body = document.getElementById('reunion-body');
@@ -553,12 +553,18 @@ const FAMILIA = {
     k: [
       { n: 'Luis Juan Urrutia Nicolini', d: ['17.04.1920, Lima, + 21.02.1999 Lima', 'c.c. 18.12.1949 Lima,'], s: 'Blanca Rosa Castro Baudazio',
         k: [
+          { x: 1, n: 'Luis Alejandro Urrutia Castro', d: ['14.09.1950 Lima', 'c.c 10.10.1979 Lima,'], s: 'María del Pilar Paredes Pardo',
+            k: [
+              { x: 1, n: 'Sandra María Urrutia Paredes', d: ['05.05.1982 Lima', 'c.c.'], s: 'Augusto Claux' },
+              { x: 1, n: 'Ximena María Urrutia Paredes', d: ['14.06.1983 Lima'] },
+              { x: 1, n: 'Alejandro Luis Urrutia Paredes', d: ['29.04.1992 Lima'] },
+            ] },
           { x: 1, n: 'Blanca Rosa Urrutia Castro', d: ['27.11.1956 Lima', 'c.c 22.10.1982 Lima; DIV Lima,'], s: 'Tilo Pfleiderer (Alemán)',
             k: [
               { x: 1, n: 'Claudia Pfleiderer Urrutia',
                 k: [
                   { x: 1, n: 'Ariana Mogollón Pfleiderer' },
-                  { x: 1, n: 'Danica Mogollón Pfleiderer' },
+                  { x: 1, n: 'Dánika Mogollón Pfleiderer' },
                 ] },
               { x: 1, n: 'Christian Pfleiderer Urrutia', d: ['c.c.'], s: 'Danae',
                 k: [
@@ -622,6 +628,13 @@ const FAMILIA = {
               { x: 1, n: 'Carla Sofía Vegas Pedraz', d: ['01.12.1981 Lima'] },
               { x: 1, n: 'Mónica Vegas Pedraz' },
               { x: 1, n: 'Gabriela Vegas Pedraz', d: ['16.09.1987 Lima', 'c.c 12.03.2016 Lima,'], s: "Jorge Enrique Pérez D'Brot" },
+            ] },
+          { x: 1, n: 'Egilda Vegas Urrutia', d: ['Fallecida', 'c.c.'], s: 'Osvaldo Chiaravalli',
+            k: [
+              { x: 1, n: 'Gustavo Chiaravalli', d: ['Fallecido'] },
+              { x: 1, n: 'Mauricio Chiaravalli' },
+              { x: 1, n: 'Luciana Chiaravalli', d: ['c.c.'], s: 'Victor',
+                k: [ { x: 1, n: 'Josefina' } ] },
             ] },
           { x: 1, n: 'Hugo Ricardo Vegas Urrutia', d: ['09.08.1953 Lima', 'c.c 15.06.1990, Lima,'], s: 'Mariella Elisa Favarato Fernández',
             k: [
